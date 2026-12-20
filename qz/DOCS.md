@@ -1,0 +1,22 @@
+# QZ Fitness
+Experimental: Bluetooth on Home Assistant OS has not yet been validated.
+
+Add https://github.com/cagnulein/qz-home-assistant to the Home Assistant add-on repositories, then install QZ Fitness. The first installation builds QZ locally and can take considerable time. Supported architectures: ARM64 and AMD64.
+
+Configure your MQTT broker host, port, credentials and a unique device ID. Enable the MQTT integration in Home Assistant. For Mosquitto on Home Assistant the default hostname is core-mosquitto. Set device_name to the Bluetooth name of your equipment to select it explicitly.
+
+QZ uses the host BlueZ service through D-Bus. Keep the host Bluetooth adapter within range of the equipment. ESPHome Bluetooth proxies are not supported by this package. Close other apps connected to the equipment during testing.
+
+Settings are generated from the add-on options in /data/config and survive restarts through Supervisor storage. Editing the generated file is not supported. Logs are available on the add-on Logs tab; treat them as private since upstream QZ may log settings.
+
+QZ includes MQTT control commands, including treadmill movement. Use broker ACLs to restrict command publishing to trusted clients. This initial package does not add a read-only control mode.
+
+The source is pinned to QZ master revision 7ef2298e94f0eba332f0dbc8a010c0a756370ec3. Late equipment discovery is being addressed separately in QZ PR #6392; update the pin after that fix passes review.
+
+## Hardware acceptance tests
+- Start with equipment powered off, then turn it on.
+- Confirm connection and live speed, distance and heart rate where available.
+- Verify equipment-specific entities, including inclination for treadmills.
+- Turn equipment off/on and restart the add-on.
+- Restart Home Assistant and the broker; verify recovery.
+- Verify other Home Assistant Bluetooth integrations continue to operate.
