@@ -49,10 +49,4 @@ jobs:
           docker run --rm --entrypoint qdomyos-zwift qz-addon:test --help
       - name: Smoke test add-on startup without display or Bluetooth adapter
         run: |
-          docker run --rm --entrypoint sh qz-addon:test -c '
-            printf "%s" "{\"mqtt_host\":\"127.0.0.1\",\"mqtt_port\":1883,\"mqtt_deviceid\":\"ci\"}" > /data/options.json
-            set +e
-            timeout --signal=TERM --kill-after=5s 15s python3 /usr/local/lib/qz/run.py
-            status=$?
-            test "$status" -eq 124
-          '
+          docker run --rm -i --entrypoint python3 qz-addon:test < tests/headless_smoke.py
