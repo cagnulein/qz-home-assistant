@@ -11,7 +11,7 @@ Settings are generated from the add-on options in /data/config and survive resta
 
 QZ includes MQTT control commands, including treadmill movement. Use broker ACLs to restrict command publishing to trusted clients. This initial package does not add a read-only control mode.
 
-The source is pinned to revision 273199b03bec3e6f3ac1c6870e6184362bf17a31 from QZ PR #6392, including the late-equipment MQTT discovery correction. The PR remains unmerged; hardware validation is pending.
+The source is pinned to revision f5786562d2d3b47c4288434513b7c1432cf7829e from QZ PR #6392, including the late-equipment MQTT discovery correction. The PR remains unmerged; hardware validation is pending.
 
 ## Hardware acceptance tests
 - Start with equipment powered off, then turn it on.
