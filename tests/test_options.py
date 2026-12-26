@@ -33,6 +33,31 @@ class OptionsTest(unittest.TestCase):
                          '"a\\"b\\\\c\\nd"')
         self.assertEqual(runner.ini_value("@String(test)"), '"@@String(test)"')
 
+    def test_custom_settings_survive_restarts_and_mqtt_updates(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as public:
+            custom = Path(public) / "qz-settings.conf"
+            custom.write_text('[General]\ndomyos_treadmill_sync_start=true\n[Group]\ntext="a,b"\n')
+            for host in ("first", "second"):
+                runner.configure(dict(mqtt_host=host, mqtt_password="secret"), root, public)
+                generated = (Path(root) / "Roberto Viola/qDomyos-Zwift.conf").read_text()
+                self.assertIn('domyos_treadmill_sync_start=true', generated)
+                self.assertIn('[Group]\ntext="a,b"', generated)
+                self.assertIn('mqtt_host="' + host + '"', generated)
+                self.assertNotIn("secret", custom.read_text())
+            self.assertEqual(custom.read_text(), '[General]\ndomyos_treadmill_sync_start=true\n[Group]\ntext="a,b"\n')
+
+    def test_first_start_creates_editable_template(self):
+        with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as public:
+            runner.configure(dict(mqtt_host="broker"), root, public)
+            self.assertEqual((Path(public) / "qz-settings.conf").read_text(), "[General]\n")
+
+    def test_no_general_and_conflicting_mqtt(self):
+        self.assertIn('[General]\nmqtt_host="broker"',
+                      runner.build_settings(dict(mqtt_host="broker"), '[Other]\nx=1\n'))
+        for custom in ('[General]\nmqtt_password=secret\n', '[General]\n[General]\n'):
+            with self.assertRaises(ValueError):
+                runner.build_settings(dict(mqtt_host="broker"), custom)
+
 
 if __name__ == "__main__":
     unittest.main()

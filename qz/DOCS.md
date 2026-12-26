@@ -7,7 +7,9 @@ Configure your MQTT broker host, port, credentials and a unique device ID. Enabl
 
 QZ uses the host BlueZ service through D-Bus. Keep the host Bluetooth adapter within range of the equipment. ESPHome Bluetooth proxies are not supported by this package. Close other apps connected to the equipment during testing.
 
-Settings are generated from the add-on options in /data/config and survive restarts through Supervisor storage. Editing the generated file is not supported. Logs are available on the add-on Logs tab; treat them as private since upstream QZ may log settings.
+Advanced QZ settings can be edited in the add-on's public configuration folder, using a Home Assistant file editor or Samba. After the first start, open `app_configs/<repository-id>_qz/qz-settings.conf` (called `addon_configs` on older installations; the repository ID is assigned by Home Assistant). Stop the add-on before editing and restart it after saving. Add QZ setting keys using Qt INI syntax under `[General]`, for example `domyos_treadmill_sync_start=true`. Only use settings you understand; behavior depends on your equipment. The file is preserved across add-on restarts and updates and is included in app backups.
+
+MQTT options are managed in the add-on Configuration tab and must not be added to `qz-settings.conf`. At startup, the add-on combines those options with the user file in a private runtime configuration; it does not change the user file or put the MQTT password in it. Changes QZ writes to its private runtime configuration are not copied back to the user file. Advanced settings can themselves contain private data, so restrict access to the file. Logs are available on the add-on Logs tab; treat them as private since upstream QZ may log settings.
 
 QZ includes MQTT control commands, including treadmill movement. Use broker ACLs to restrict command publishing to trusted clients. This initial package does not add a read-only control mode.
 
