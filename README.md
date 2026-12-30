@@ -1,5 +1,5 @@
-# QZ Home Assistant add-on
+# QZ Home Assistant
 
-Home Assistant add-on packaging for [QZ Fitness](https://github.com/cagnulein/qdomyos-zwift).
+Experimental Home Assistant add-on for QZ Fitness. See [setup instructions](qz/DOCS.md).
 
-Initial implementation is under review. Bluetooth operation on Home Assistant OS requires hardware validation.
+ARM64 and AMD64 builds are validated by CI. Hardware Bluetooth validation on Home Assistant OS remains pending.
